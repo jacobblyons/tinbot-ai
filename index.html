@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tinbot LLC — Software with character</title>
+  <meta name="description" content="Tinbot LLC is the independent software studio behind NPC GIF, a tool that turns AI agent and chatbot replies into animated pixel-art GIFs.">
+  <meta name="theme-color" content="#0d0c19">
+  <link rel="icon" href="assets/tinbot.svg">
+  <link rel="preload" href="assets/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+  </svg>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="assets/tinbot.svg" width="41" height="37" alt="">Tinbot LLC</a>
+      <nav id="nav" aria-label="Main">
+        <a href="#project">Our project</a>
+        <a href="#support">Support</a>
+      </nav>
+      <a class="button outline contact" href="mailto:support@tinbot.ai">
+        <svg class="icon" aria-hidden="true"><use href="#mail"/></svg>Get in touch
+      </a>
+      <button class="menu" aria-label="Navigation menu" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="intro">
+      <img class="landscape" src="assets/tinbot-at-dusk.png" fetchpriority="high" alt="A little tin robot watching a shooting star over a valley at sunset.">
+      <div class="wrap">
+        <h1 id="intro">Software with<br><span>character.</span><svg class="sparkles" viewBox="0 0 54 50" fill="currentColor" aria-hidden="true">
+          <path d="M14 13h4v9h4v4h8v4h-8v4h-4v9h-4v-9h-4v-4H2v-4h8v-4h4zM37 0h4v6h6v4h-6v6h-4v-6h-6V6h6zM42 32h3v4h4v3h-4v4h-3v-4h-4v-3h4z"/>
+        </svg></h1>
+        <p>Tinbot LLC is an independent software studio building playful tools for AI agents and chatbots.</p>
+        <a class="button primary" href="#project">Explore NPC GIF <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+      </div>
+    </section>
+
+    <section id="project" class="wrap project" aria-labelledby="product">
+      <div class="about">
+        <div class="kicker">
+          <svg viewBox="0 0 22 18" width="22" height="18" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 0h2v2H4zm12 0h2v2h-2zM6 2h2v2h6V2h2v2h2v2h2v2h2v6h-2v-4h-2v4H4v-4H2v4H0V8h2V6h2V4h2zm0 6v2h2V8zm8 0v2h2V8zM4 14v2H2v2h4v-4zm12 0v4h4v-2h-2v-2z"/></svg>
+          Our project
+        </div>
+        <h2 id="product">NPC GIF</h2>
+        <p>Turn your bot’s replies into animated pixel-art GIFs. Pick a character, give them a line, and watch them speak in an RPG-style dialogue box.</p>
+        <p>Connect your agent via MCP or use the HTTP API.</p>
+        <div class="links">
+          <a class="button primary" href="https://npcgif-ca.orangeflower-21eabaab.westus2.azurecontainerapps.io/">Visit NPC GIF <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <a class="text-link" href="https://npcgif-ca.orangeflower-21eabaab.westus2.azurecontainerapps.io/docs">Read docs <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+        </div>
+      </div>
+      <div class="preview" role="group" aria-label="NPC GIF character preview">
+        <div class="frame">
+          <div class="scene">
+            <div class="portrait" aria-hidden="true"><span class="sprite wizard"></span></div>
+            <div class="dialogue">
+              <strong>Wizard</strong>
+              <div class="speech">Greetings, traveler! Your quest begins here.</div>
+            </div>
+            <button class="advance" aria-label="Show next character"></button>
+          </div>
+        </div>
+        <div class="picker" role="group" aria-label="Choose a character">
+          <button aria-pressed="true" aria-label="Wizard" data-line="Greetings, traveler! Your quest begins here."><span class="sprite wizard"></span></button>
+          <button aria-pressed="false" aria-label="Sunny" data-line="Your garden is ready to harvest!"><span class="sprite sunny"></span></button>
+          <button aria-pressed="false" aria-label="Fox" data-line="I found the bug! It was hiding in the logs."><span class="sprite fox"></span></button>
+          <button aria-pressed="false" aria-label="Bubble" data-line="All tests passed. Time to ship it!"><span class="sprite bubble"></span></button>
+          <button aria-pressed="false" aria-label="Bard" data-line="Another task complete! Shall I sing of it?"><span class="sprite bard"></span></button>
+          <button class="replay" aria-label="Replay dialogue" title="Replay dialogue">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>
+          </button>
+        </div>
+        <span class="sr-only" aria-live="polite" id="announcement"></span>
+      </div>
+    </section>
+
+    <section id="support" class="wrap support" aria-labelledby="help">
+      <div>
+        <h2 id="help">Support</h2>
+        <p>Need help with setup or billing?<br>Get in touch with Tinbot LLC.</p>
+        <a class="text-link" href="mailto:support@tinbot.ai"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg>support@tinbot.ai</a>
+      </div>
+      <div>
+        <details id="delivery">
+          <summary>How do I get my NPCs?</summary>
+          <p>NPC GIF is a digital service. Sign in to create your first character for free. After Stripe confirms a subscription, paid features unlock in the same account. There’s nothing to ship or return.</p>
+          <p>When you reach the monthly limit, rendering pauses until the next month. There are no overage charges.</p>
+        </details>
+        <details id="cancellation">
+          <summary>How do I cancel a subscription?</summary>
+          <p>Open <a href="https://npcgif-ca.orangeflower-21eabaab.westus2.azurecontainerapps.io/account">your account</a>, choose Manage subscription under Billing, and cancel in the Stripe portal before renewal. You’ll keep paid access through the end of the billing period, then return to Free. Your NPCs and tokens stay in your account.</p>
+        </details>
+        <details id="refunds">
+          <summary>How do I request a refund?</summary>
+          <p>Tinbot LLC reviews each request individually. Email <a href="mailto:support@tinbot.ai?subject=NPC%20GIF%20refund">support@tinbot.ai</a> with your account email, the charge date, and what happened. Please leave out card details and API keys.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a href="#top" class="home"><img src="assets/tinbot.svg" width="30" height="27" alt="Back to top">© 2026 Tinbot LLC</a>
+      <a href="https://npcgif-ca.orangeflower-21eabaab.westus2.azurecontainerapps.io/terms">Terms of service</a>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#refunds">Refunds</a>
+    </div>
+  </footer>
+</body>
+</html>

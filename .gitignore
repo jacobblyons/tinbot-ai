@@ -1,0 +1,24 @@
+# Local settings, credentials and development data
+.env
+.env.*
+*.local
+*.pem
+*.key
+*.pfx
+*.p12
+*.db
+*.sqlite*
+*.log
+secrets/
+credentials*.json
+.aws/
+.azure/
+.codex/
+.vscode/
+
+# Generated packages and OS files
+node_modules/
+*.zip
+*.tgz
+Thumbs.db
+.DS_Store
