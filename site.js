@@ -50,6 +50,37 @@ choices.forEach((button, index) => button.addEventListener('click', () => speak(
 document.querySelector('.replay').addEventListener('click', () => speak(current));
 document.querySelector('.advance').addEventListener('click', () => speak((current + 1) % choices.length));
 
+const views = document.querySelectorAll('.toolbar button');
+const copy = document.querySelector('#copy');
+const command = document.querySelector('#request pre code');
+let resetCopy;
+
+views.forEach(view => view.addEventListener('click', () => {
+  for (const button of views) {
+    button.setAttribute('aria-pressed', String(button === view));
+    document.getElementById(button.getAttribute('aria-controls')).hidden = button !== view;
+  }
+  if (view.getAttribute('aria-controls') === 'request') {
+    const body = { text: choices[current].dataset.line, emotion: 'neutral' };
+    // Keep any apostrophes in the dialogue inside the Bash argument.
+    document.querySelector('#payload').textContent = JSON.stringify(body).replaceAll("'", "'\\''");
+    copy.textContent = 'Copy command';
+  }
+}));
+
+copy.addEventListener('click', async () => {
+  clearTimeout(resetCopy);
+  try {
+    await navigator.clipboard.writeText(command.textContent);
+    copy.textContent = 'Copied!';
+  } catch {
+    const selection = window.getSelection();
+    selection.selectAllChildren(command);
+    copy.textContent = 'Selected for copying';
+  }
+  resetCopy = setTimeout(() => { copy.textContent = 'Copy command'; }, 2500);
+});
+
 function openRefunds() {
   if (location.hash === '#refunds') document.querySelector('#refunds').open = true;
 }
