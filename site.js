@@ -1,28 +1,9 @@
-const menu = document.querySelector('.menu');
-const nav = document.querySelector('#nav');
-function setMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  nav.classList.toggle('open', open);
-}
-menu.addEventListener('click', event => {
-  setMenu(!nav.classList.contains('open'));
-  if (!event.detail && nav.classList.contains('open')) nav.querySelector('a').focus();
-});
-document.addEventListener('click', event => {
-  if (!menu.contains(event.target)) setMenu(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && nav.classList.contains('open')) {
-    setMenu(false);
-    menu.focus();
-  }
-});
-
 const choices = [...document.querySelectorAll('.picker [data-line]')];
 const speech = document.querySelector('.speech');
 const portrait = document.querySelector('.portrait');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-let current = 0;
+const demo = document.querySelector('#demo');
+let current = choices.findIndex(button => button.getAttribute('aria-pressed') === 'true');
 let typing;
 
 function speak(index) {
@@ -50,7 +31,7 @@ choices.forEach((button, index) => button.addEventListener('click', () => speak(
 document.querySelector('.replay').addEventListener('click', () => speak(current));
 document.querySelector('.advance').addEventListener('click', () => speak((current + 1) % choices.length));
 
-const views = document.querySelectorAll('.toolbar button');
+const views = document.querySelectorAll('.toolbar [aria-controls]');
 const copy = document.querySelector('#copy');
 const command = document.querySelector('#request pre code');
 let resetCopy;
@@ -81,11 +62,30 @@ copy.addEventListener('click', async () => {
   resetCopy = setTimeout(() => { copy.textContent = 'Copy command'; }, 2500);
 });
 
-function openRefunds() {
-  if (location.hash === '#refunds') document.querySelector('#refunds').open = true;
+
+document.querySelector('#try').addEventListener('click', () => {
+  views[0].click();
+  demo.showModal();
+  speak(current);
+});
+document.querySelector('#close').addEventListener('click', () => demo.close());
+demo.addEventListener('click', event => {
+  if (event.target !== demo) return;
+  const bounds = demo.getBoundingClientRect();
+  if (event.clientX < bounds.left || event.clientX > bounds.right ||
+      event.clientY < bounds.top || event.clientY > bounds.bottom) demo.close();
+});
+demo.addEventListener('close', () => clearInterval(typing));
+
+const support = document.querySelector('#support');
+function revealSupport(hash) {
+  if (['#support', '#refunds', '#cancellation', '#delivery'].includes(hash)) {
+    support.open = true;
+    document.querySelector(hash).scrollIntoView();
+  }
 }
 document.querySelector('a[href="#refunds"]').addEventListener('click', () => {
-  document.querySelector('#refunds').open = true;
+  support.open = true;
 });
-window.addEventListener('hashchange', openRefunds);
-openRefunds();
+window.addEventListener('hashchange', () => revealSupport(location.hash));
+revealSupport(location.hash);
